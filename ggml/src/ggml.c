@@ -4608,6 +4608,8 @@ bool ggml_rope_get_truncate(const struct ggml_tensor * a) {
 }
 
 static int64_t ggml_calc_conv_output_size(int64_t ins, int64_t ks, int s, int p, int d) {
+    GGML_ASSERT(s > 0 && "stride must be positive");
+    GGML_ASSERT(d > 0 && "dilation must be positive");
     return (ins + 2 * p - d * (ks - 1) - 1) / s + 1;
 }
 
@@ -8370,6 +8372,8 @@ size_t ggml_quantize_chunk(
         GGML_ASSERT(imatrix != NULL);
     }
 
+    GGML_ASSERT(n_per_row > 0);
+    GGML_ASSERT(n_per_row % type_traits[type].blck_size == 0);
     GGML_ASSERT(start % type_traits[type].blck_size == 0);
     GGML_ASSERT(start % n_per_row == 0);
 
